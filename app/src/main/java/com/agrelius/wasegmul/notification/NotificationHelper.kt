@@ -171,7 +171,11 @@ object NotificationHelper {
         xpEarned: Int
     ) {
         try {
-            if (hasNotificationPermission(context)) {
+            if (hasNotificationPermission(context) &&
+                (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                    context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) ==
+                        android.content.pm.PackageManager.PERMISSION_GRANTED)
+            ) {
                 val notification = buildLevelUpNotification(context, newLevel, xpEarned).build()
                 NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_LEVEL_UP, notification)
             }

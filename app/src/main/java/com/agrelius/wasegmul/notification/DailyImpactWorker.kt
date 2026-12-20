@@ -1,7 +1,11 @@
 package com.agrelius.wasegmul.notification
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.agrelius.wasegmul.EcoImpactCalculator
@@ -72,7 +76,13 @@ class DailyImpactWorker(
             val gamState = GamificationManager.computeState(totalXp)
 
             // Build and show notification
-            if (NotificationHelper.hasNotificationPermission(applicationContext)) {
+            if (NotificationHelper.hasNotificationPermission(applicationContext) &&
+                (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                    ContextCompat.checkSelfPermission(
+                        applicationContext,
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ) == PackageManager.PERMISSION_GRANTED)
+            ) {
                 val notification = NotificationHelper.buildDailyImpactNotification(
                     context = applicationContext,
                     todayScans = todayScans,

@@ -2,6 +2,8 @@ package com.agrelius.wasegmul.ml
 
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import androidx.annotation.OptIn
+import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageProxy
 import android.util.Log
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
@@ -78,6 +80,7 @@ class BarcodeScanner : Closeable {
      * @return The first detected [BarcodeResult], or null if no supported barcode is found,
      *         if an error occurs, or if throttled by concurrency or cooldown.
      */
+    @OptIn(ExperimentalGetImage::class)
     suspend fun scan(imageProxy: ImageProxy): BarcodeResult? {
         val mediaImage = imageProxy.image ?: return null
         if (isClosed.get()) {

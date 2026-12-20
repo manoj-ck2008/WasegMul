@@ -115,8 +115,9 @@ fun ResultScreen(
     // History image: Coil is not a dependency (build files frozen), so decode
     // the persisted imagePath off-Main. Captured bitmap wins when present.
     val recordImagePath = record?.imagePath
-    val recordBitmap by produceState<Bitmap?>(initialValue = null, key1 = recordImagePath) {
-        value = if (recordImagePath.isNullOrBlank()) {
+    var recordBitmap by remember(recordImagePath) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(recordImagePath) {
+        recordBitmap = if (recordImagePath.isNullOrBlank()) {
             null
         } else {
             withContext(Dispatchers.IO) {

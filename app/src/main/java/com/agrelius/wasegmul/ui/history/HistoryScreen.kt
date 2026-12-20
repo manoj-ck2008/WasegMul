@@ -111,7 +111,7 @@ fun HistoryScreen(
             matchesCategory && matchesSearch
         }
 
-        when (sortOrder) {
+        return@remember when (sortOrder) {
             HistorySortOrder.NEWEST -> filtered.sortedByDescending { it.timestamp }
             HistorySortOrder.OLDEST -> filtered.sortedBy { it.timestamp }
             HistorySortOrder.CONFIDENCE -> filtered.sortedByDescending { it.confidence }
